@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurboRouter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="auth" class="auth" hidden>
+  <form class="auth-card" id="authForm" autocomplete="off">
+    <div class="auth-mark"><span data-icon="bolt"></span></div>
+    <h1>TurboRouter</h1>
+    <p class="muted" data-i18n="auth.sub">Digite a senha para acessar o painel.</p>
+    <label class="field">
+      <span data-i18n="auth.password">Senha</span>
+      <input id="password" type="password" autocomplete="current-password" required autofocus>
+    </label>
+    <div class="err" id="authErr"></div>
+    <button class="btn primary wide" id="authBtn" type="submit" data-i18n="auth.enter">Entrar</button>
+    <p class="hint" id="firstRun" hidden data-i18n="auth.first">Primeiro acesso: senha padrão 12345678. Troque em Configurações.</p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="brand">
+      <span class="brand-mark"><span data-icon="bolt"></span></span>
+      <div class="brand-text"><b>TurboRouter</b><small id="ver">Local</small></div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item" data-view="endpoint"><span class="ico" data-icon="key"></span><span data-i18n="nav.endpoint">Endpoint &amp; Chave</span></button>
+      <button class="nav-item" data-view="providers"><span class="ico" data-icon="plug"></span><span data-i18n="nav.providers">Provedores</span></button>
+      <button class="nav-item" data-view="combos"><span class="ico" data-icon="layers"></span><span data-i18n="nav.combos">Combos</span></button>
+      <button class="nav-item" data-view="agents"><span class="ico" data-icon="terminal"></span><span data-i18n="nav.agents">Agentes</span></button>
+      <button class="nav-item" data-view="usage"><span class="ico" data-icon="chart"></span><span data-i18n="nav.usage">Tokens</span></button>
+      <button class="nav-item" data-view="logs"><span class="ico" data-icon="list"></span><span data-i18n="nav.logs">Logs</span></button>
+      <button class="nav-item" data-view="settings"><span class="ico" data-icon="gear"></span><span data-i18n="nav.settings">Configurações</span></button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-label" data-i18n="side.endpoint">Endpoint ativo</div>
+      <div class="endpoint-box">
+        <code class="mono" id="sideUrl"></code>
+        <button class="icon-btn" id="sideCopy" title="Copiar URL" data-icon-copy></button>
+      </div>
+      <button class="link-btn" id="sidePort" data-i18n="side.port">Configurar porta / host</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="top-left">
+        <h1 id="viewTitle"></h1>
+        <p class="muted" id="viewSub"></p>
+      </div>
+      <div class="top-right">
+        <label class="search">
+          <span class="ico" data-icon="search"></span>
+          <input id="globalSearch" type="search" data-i18n-ph="search.ph" placeholder="Buscar">
+        </label>
+        <select class="select" id="filterSel">
+          <option value="todos" data-i18n="filter.all">Todos</option>
+          <option value="gratuitos" data-i18n="filter.free">Gratuitos</option>
+          <option value="trials" data-i18n="filter.trial">Trials</option>
+          <option value="pagos" data-i18n="filter.paid">Pagos</option>
+          <option value="locais" data-i18n="filter.local">Locais</option>
+        </select>
+        <a class="btn ghost" id="supportBtn" href="#" target="_blank" rel="noopener">
+          <span class="ico" data-icon="heart"></span><span data-i18n="support">Apoiar / GitHub</span>
+        </a>
+        <div class="lang" role="group" aria-label="Idioma">
+          <button data-lang="pt" class="on">PT</button>
+          <button data-lang="en">EN</button>
+        </div>
+        <div class="top-actions" id="topActions"></div>
+      </div>
+    </header>
+    <section class="content" id="content"></section>
+  </main>
+</div>
+
+<div class="modal-bg" id="modal" hidden>
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
