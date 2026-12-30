@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurboRouter</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="auth" class="auth" hidden>
+  <form class="auth-card" id="authForm">
+    <div class="brand big"><span class="logo">⚡</span> TurboRouter</div>
+    <p class="muted" id="authSub">Digite sua senha para entrar.</p>
+    <label>Senha<input id="password" type="password" autocomplete="current-password" required autofocus></label>
+    <div class="err" id="authErr"></div>
+    <button class="btn primary wide" id="authBtn">Entrar</button>
+    <p class="hint-box" id="firstRun" hidden>Primeiro acesso: senha <b>12345678</b>. Troque em Configurações.</p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="brand"><span class="logo">⚡</span><div><b>TurboRouter</b><small id="ver"></small></div></div>
+    <nav class="nav">
+      <button class="nav-item" data-view="endpoint">🔑 Endpoint &amp; Chave</button>
+      <button class="nav-item" data-view="providers">🔌 Provedores</button>
+      <button class="nav-item" data-view="combos">🧩 Combos</button>
+      <button class="nav-item" data-view="agents">🤖 Agentes</button>
+      <button class="nav-item" data-view="logs">📜 Logs</button>
+      <button class="nav-item" data-view="settings">⚙️ Configurações</button>
+    </nav>
+    <div class="side-foot">
+      <div class="endpoint-pill" id="endpointPill"></div>
+      <div class="muted small">Conta local</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <h1 id="viewTitle"></h1>
+      <div class="top-actions" id="topActions"></div>
+    </header>
+    <section class="content" id="content"></section>
+  </main>
+</div>
+
+<div class="modal-bg" id="modal" hidden>
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

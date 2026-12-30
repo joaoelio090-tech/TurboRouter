@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": "fbe2c4add35d2626",
+      "salt": "7269c00835331b6bc848856852cc1a4a",
+      "hash": "078a5a5be6abc292123d9a8f53c5e9f62bb7706465d27efa81c1a2801afa08c6cdd2b81643d6458c8e3c714641c215dbaf209322ff965a1683ae24980cf6f3bb",
+      "createdAt": "2026-12-30T05:55:09.906Z",
+      "connections": {},
+      "combos": [],
+      "keys": [],
+      "mustChangePassword": true
+    }
+  ],
+  "sessions": {
+    "f7dcaa9685a1d96e4cbb845e21afedafb616c65c4391fd2049873c025adfc24d": {
+      "userId": "fbe2c4add35d2626",
+      "exp": 1799214930881
+    }
+  }
+}
